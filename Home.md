@@ -2,7 +2,7 @@
 
 ## Overview
 
-The central concepts in are directives, controllers, templates and scopes.
+The central concepts in are directives, [controllers](https://github.com/m-kostira/angularjs-notes/wiki/Controllers), templates and scopes.
 
 AngularJS directives are custom HTML tags and tag attributes that angular looks for and processes when the page loads, adding functionality. There are built-in directives, e.g. ng-repeat, and you can also define custom ones.   
 

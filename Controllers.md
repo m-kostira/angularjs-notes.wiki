@@ -1,4 +1,20 @@
-todo
+## Overview
+A controller is a piece of JavaScript code. Via the so called 'scope' object, it exposes data and methods to the HTML template. Then directives in the template can access these data and methods to generate the view(html you see on the page). A controller can be associated with an html tag and its children; this can happen either explicitly, via the 'ng-controller' attribute:  
+`<body ng-controller="CustomersController">`  
+or via some custom directive:  
+`<greet-user></greet-user>`
+  
+https://docs.angularjs.org/tutorial/step_02  
+
+Regarding the scope: it is an object that has properties and methods, assigned to it by the controller. The view has access to the scope, but it is not aware of the controller, nor the controller is aware of the view. In this way, the scope decouples the view from the controller. 
+
+There is the concept of scope inheritance, where a controller's scope is available to child controllers and views - these are the controllers and views associated with the child html tags of the controller's tag. Each controller is passed('injected') the scope of its parent controller. From the docs:
+> AngularJS scopes prototypically inherit from their parent scope, all the way up to the root scope of the application. As a result, assigning values directly on the scope makes it easy to share data across different parts of the page and create interactive applications. 
+  
+But passing data around indiscriminately using the scope is bad practice, as it breaks encapsulation and promotes tight coupling.
+
+
+## Defining
 
 ```
 
@@ -22,4 +38,35 @@ todo
     
 }());
 
+```
+
+## Some config options
+
+```
+/*
+    A component binds a controller and a template and has isolate scope:
+    'In order to make the definition easier, components enforce best practices like 
+    use of controllerAs, bindToController. They always have isolate scope and are
+    restricted to elements.'
+    
+    bindToController - binds scope properties directly to the controller
+    
+    controllerAs -  identifier name for to reference the controller in the component's scope.
+    If present, the controller will be published to scope under the controllerAs name.
+    If not present, this will default to be $ctrl.
+
+    bindings - bindings – {object=} – defines bindings between DOM attributes and
+     component properties. Component properties are always bound to the component controller
+      and not to the scope. See bindToController.
+
+  */
+  angular
+    .module('managedobjecteditor')
+    .component('editorWidgetConfig', { // 
+      templateUrl: ':::PLUGIN_PATH:::/views/editor.config.html',
+      bindings: {
+        config: '<'
+      },
+      controllerAs: 'vm'
+    });
 ```

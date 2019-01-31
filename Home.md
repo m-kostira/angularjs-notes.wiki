@@ -9,6 +9,9 @@ AngularJS directives are custom HTML tags and tag attributes that angular looks 
 A controller is JavaScript code that defines some functionality.  
 
 ## External Resoures
+official docs  
+https://docs.angularjs.org/guide/  
+https://docs.angularjs.org/tutorial/
 
 One way & two way data binding  
 https://docs.angularjs.org/guide/directive#isolating-the-scope-of-a-directive

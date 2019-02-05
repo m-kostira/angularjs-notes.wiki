@@ -12,7 +12,8 @@ For more complete walkthrough, see:
 
 ### Fill out the application manifest  
 
- (the "cumulocity.json" file inside our root folder) with information about our Cumulocity application, such as its name, key, URL and dependencies. For this 
+ (the "cumulocity.json" file inside our root folder) with information about our Cumulocity application, such as its name, key, URL and dependencies. 
+*NB* if changing `noAppSwitcher` property value, you need to redeploy the app (`c8y deploy:app <contextPath>`) for the change to take effect (even when testing with `c8y server`!)
 
 ### Create the application in your tenant  
 
@@ -25,7 +26,7 @@ To run your application locally, just run
 Additionally, you can pass options:  
 
 -u https://tenant.cumulocity.com with the instance as parameter where you want your api calls to be proxied to,
--t examples or -t targets/examples/json to use specific target file, e.g. if you want to test your plugins inside one of the standard applications and you have defined your target file as in the example:
+-t examples or -t targets/examples.json to use specific target file, e.g. if you want to test your plugins inside one of the standard applications and you have defined your target file as in the example:
 ```
 {
   "name": "Examples",
@@ -43,6 +44,32 @@ Additionally, you can pass options:
   ]
 }
 ```
+
+*NB:* it seems the -target option is required:  
+`$ c8y server -u https://mkostira.cumulocity.com -t targets/example.json`  
+Also `$ c8y deploy:app` will actually build, create and upload the app, not just create it in the tenant. Below is a target file that adds a new app in addition to the default ones:
+
+```
+{
+    "name": "Examples",
+    "comment": "Release with additional example plugins",
+    "applications": [
+      {
+        "contextPath": "administration"
+      },
+      {
+        "contextPath": "devicemanagement"
+      },
+      {
+        "contextPath": "cockpit"
+      },
+      {
+        "contextPath": "myapplication"
+      }
+    ]
+  }
+```
+
 
 What is missing now is a plugin which adds functionality.
 

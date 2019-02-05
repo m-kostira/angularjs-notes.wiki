@@ -1,7 +1,10 @@
 For more complete walkthrough, see:
 [https://cumulocity.com/guides/web/web-sdk-for-plugins/#hello-world](https://cumulocity.com/guides/web/web-sdk-for-plugins/#hello-world)  
 
-### TODO: describe process for deploying a plugin only, via target file
+For an example, see  
+https://bitbucket.org/mihail_kostira/managed-object-browser/  
+https://bitbucket.org/mihail_kostira/managed-object-browser/commits/744d36d709ec0246e43dad9633ebb5e38eaf7fa2
+
 
 ### Create the application project by:  
 
@@ -70,6 +73,7 @@ application. The `managed-object-browser` app does NOT need to be deployed in ad
 }
 
 ```
+See the full example at https://bitbucket.org/mihail_kostira/managed-object-browser/commits/744d36d709ec0246e43dad9633ebb5e38eaf7fa2
 
 To deploy a target file, you have to execute `$ c8y deploy:target [targetFile]`  
   

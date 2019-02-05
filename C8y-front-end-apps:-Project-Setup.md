@@ -131,7 +131,7 @@ You can also add or replace plugins in the core applications by specifying a tar
     ]
 }
 ```
-
+To deploy a target file, you have to execute `$ c8y deploy:target [targetFile]`
   
 
 

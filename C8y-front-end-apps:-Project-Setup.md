@@ -47,31 +47,37 @@ Additionally, you can pass options:
 
 *NB:* it seems the -target option is required:  
 `$ c8y server -u https://mkostira.cumulocity.com -t targets/example.json`  
-Also `$ c8y deploy:app` will actually build, create and upload the app, not just create it in the tenant. Below is a target file that adds a new app in addition to the default ones:
+Also `$ c8y deploy:app` will actually build, create and upload the app, not just create it in the tenant.
+
+***
+
+#### Note: Deploying with a target file
+Below is a target file that adds the `mo-browser` plugin from the `managed-object-browser` app to the `administration`
+application. The `managed-object-browser` app does NOT need to be deployed in advance.
 
 ```
 {
-    "name": "Examples",
-    "comment": "Release with additional example plugins",
-    "applications": [
-      {
-        "contextPath": "administration"
-      },
-      {
-        "contextPath": "devicemanagement"
-      },
-      {
-        "contextPath": "cockpit"
-      },
-      {
-        "contextPath": "myapplication"
-      }
+  "name": "Examples",
+  "comment": "Release with additional example plugins",
+  "applications": [
+    {
+      "contextPath": "administration",
+      "addImports": [
+        "managed-object-browser/mo-browser"
     ]
-  }
+    }
+  ]
+}
+
 ```
 
+To deploy a target file, you have to execute `$ c8y deploy:target [targetFile]`  
+  
+*NB* If you modify one of the default apps, e.g. administration/cockpit, you can reset it by going to administration->applications->own applications and deleting this application. It will now appear only in subscribed applications.
 
-What is missing now is a plugin which adds functionality.
+
+***
+
 
 ### Add a plugin
 
@@ -131,8 +137,5 @@ You can also add or replace plugins in the core applications by specifying a tar
     ]
 }
 ```
-To deploy a target file, you have to execute `$ c8y deploy:target [targetFile]`
-  
-
 
 

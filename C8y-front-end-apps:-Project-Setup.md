@@ -1,6 +1,8 @@
 For more complete walkthrough, see:
 [https://cumulocity.com/guides/web/web-sdk-for-plugins/#hello-world](https://cumulocity.com/guides/web/web-sdk-for-plugins/#hello-world)  
 
+### TODO: describe process for deploying a plugin only, via target file
+
 ### Create the application project by:  
 
 * Creating a new folder with an arbitrary name.  

@@ -4,9 +4,11 @@
 
 The central concepts in are directives, [controllers](https://github.com/m-kostira/angularjs-notes/wiki/Controllers), templates and scopes.
 
-AngularJS directives are custom HTML tags and tag attributes that angular looks for and processes when the page loads, adding functionality. There are built-in directives, e.g. ng-repeat, and you can also define custom ones.   
+A *template* is a piece of HTML that may include AngularJS *directives*(non-standard tags, attributes & comments). When the page loads, AngularJS scans it for templates and processes each template, outputting standard HTML(referred to as a *view*). 
 
-A controller is JavaScript code that defines some functionality.  
+AngularJS *directives* are custom HTML elements(tags, attributes & comments) that angular looks for and processes when the page loads, adding functionality. There are built-in directives, e.g. ng-repeat, and you can also define custom ones. A special type of directive is a component, which is an opinionated, streamlined directive with less boilerplate.   
+
+A controller is JavaScript object that defines variables and methods and exposes makes them available for use in a template. 
 
 ## External Resoures
 official docs  

@@ -1,6 +1,8 @@
 ## Overview
 
-see also official docs: https://docs.angularjs.org/tutorial/step_02 
+see also official docs:   
+https://docs.angularjs.org/guide/controller (good!)  
+https://docs.angularjs.org/tutorial/step_02 
 
 A controller is a piece of JavaScript code. Via the so called 'scope' object, it exposes data and methods to the HTML template. Then directives in the template can access these data and methods to generate the view(html you see on the page). A controller can be associated with an html tag and its children; this can happen either explicitly, via the 'ng-controller' attribute:  
 `<body ng-controller="CustomersController">`  
@@ -17,6 +19,7 @@ But passing data around indiscriminately using the scope is bad practice, as it 
 >Inputs should be using < and @ bindings. The < symbol denotes one-way bindings which are available since 1.5.  
 
 https://docs.angularjs.org/guide/component
+https://docs.angularjs.org/guide/component#example-of-a-component-tree
 
 ## Defining
 

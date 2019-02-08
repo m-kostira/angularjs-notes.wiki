@@ -19,17 +19,43 @@ Passing Objects:
 Parent template:
 ```
 <tr ng-repeat="mo in vm.managedObjects">
-  <td><managed-object managedObject="mo" /></td>
+  <td><managed-object object="mo" /></td>
 </tr>
 
 ```
 
-Component template:
+Component template for <managed-object />:
 ```
 <div>
-    Managed Object id: {{vm.managedObject.id}}
+    Managed Object id: {{vm.object.id}}
 </div>
+```
 
+```
+(() => {
+  'use strict';
+
+  angular.module('managedObjectBrowser').component('managedObject', {
+    templateUrl: ':::PLUGIN_PATH:::/components/managedObject.html',
+    bindings: {
+      object: '<'
+    },
+    controllerAs: 'vm',
+    controller: Controller
+  });
+
+  /* @ngInject */
+  function Controller() {
+    var self = this;
+
+    this.getDetails = getDetails;
+
+    function getDetails() {
+      return JSON.stringify(self.object, null, 2);
+    }
+  }
+
+})();
 ```
 
 ***

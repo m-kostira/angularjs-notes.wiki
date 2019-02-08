@@ -30,3 +30,22 @@ objects can be added from anywhere in the markup,  just wrap them in  <c8y-ui-ac
     </c8y-ui-action-bar-set>
 
 ```
+### Modal
+
+http://resources.cumulocity.com/documentation/jssdk/latest/#/api/c8y.ui.service:c8yModal
+http://angular-ui.github.io/bootstrap/#!#modal
+
+```
+ function popupAddIODDModal() {
+      return c8yModal({ component: 'a5nAddIODDModal' })
+        .then(addIODD)
+        .then(() => c8yAlert.success(gettextCatalog.getString('IODD added.')));
+    }
+
+
+```
+
+```
+
+```
+

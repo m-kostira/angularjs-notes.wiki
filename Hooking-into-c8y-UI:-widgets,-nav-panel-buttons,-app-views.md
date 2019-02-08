@@ -1,3 +1,5 @@
+http://resources.cumulocity.com/documentation/jssdk/latest/
+
 #### c8yNavigator  
 Service to modify the menu (left nav panel);  
 Add new menu entries, Remove navigation entries from the menu
@@ -11,3 +13,20 @@ Default widgets object need to provide a position, name, title and can also pro
 ![](https://github.com/m-kostira/angularjs-notes/blob/master/img/default-widgets.png)
 
 
+### action bar
+This is a horizontal bar that stays fixed at the top, below the [main header bar](http://styleguide.cumulocity.com/components/main-header-bar)
+
+http://styleguide.cumulocity.com/components/action-bar/#  
+http://resources.cumulocity.com/documentation/jssdk/latest/#/api/c8y.ui.directive:c8yUiActionBarSet  
+objects can be added from anywhere in the markup,  just wrap them in  <c8y-ui-action-bar-set>
+``` 
+    <c8y-ui-action-bar-set>
+        <a href="" action-bar-position="left" ng-click="doSomething()">
+            Edit
+        </a>
+        <a href="" ng-click="doSomething()">
+            Remove
+        </a>
+    </c8y-ui-action-bar-set>
+
+```

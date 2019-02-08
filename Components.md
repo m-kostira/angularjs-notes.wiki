@@ -30,7 +30,7 @@ Component template for <managed-object />:
     Managed Object id: {{vm.object.id}}
 </div>
 ```
-
+Component controller for <managed-object />:
 ```
 (() => {
   'use strict';
@@ -64,4 +64,29 @@ Passing Strings:
 
 Use @ in the bindings and {{}} in the templates. 
 
+***
+### The “&” binding
+ https://thinkster.io/egghead/isolate-scope-am
+> The “&” operator allows you to invoke or evaluate an expression on the parent scope of whatever the directive is inside of.
+
+With, this, it is possible to pass data into a scoped method within the template.
+
+
+```
+
+app.directive("phone", function () {
+  return {
+    scope: {
+      dial: "&"
+    },
+    template: '<input type="text" ng-model="value">' +
+      '<div class="button" ng-click="dial({message:value})">' +
+      'Call home!</div>',
+  };
+});
+```
+
+```
+    <div phone dial="callHome(message)"></div>
+```
 TODO examples

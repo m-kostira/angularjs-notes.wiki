@@ -12,6 +12,55 @@ Scopes within an application are hierarchical, with child scopes inheriting prop
 Isolate scope can still be configured to pass it some properties/methods from the parent scope.
 See https://www.3pillarglobal.com/insights/angularjs-understanding-directive-scope for a dicussion of this in the context of directives.
 
+Key takeaway:
+There are a number of ways to pass properties into a child scope and the mechanisms are unintuitive, with an inconsistent and bizarre syntax. The anugularjs bindings magically updating properties in the background makes the logic hard to reason about. To reduce the complexity, the examples below will only use components, which associate a template with a controller and have and isolate scope by default.
+
+Lets start with an example ([plunk](https://plnkr.co/edit/uTj6iIXkdVzhNeHMEpeq?p=info) available).
+
+heroDetail.js:
+```
+(function(angular) {
+  'use strict';
+function HeroDetailController() {
+  var ctrl = this;
+
+  ctrl.changeLocation = function(prop, value) {
+    prop = 'location';
+    value = Math.floor(Math.random() * Math.floor(100)) + ' Park Ave';
+    ctrl.onUpdate({hero: ctrl.hero, prop: prop, value: value});
+  };
+}
+
+angular.module('heroApp').component('heroDetail', {
+  templateUrl: 'heroDetail.html',
+  controller: HeroDetailController,
+  bindings: {
+    hero: '<', 
+    onUpdate: '&'
+  }
+});
+})(window.angular);
+```
+
+heroDetail.html
+```
+<hr>
+<div>
+  Name: {{$ctrl.hero.name}}<br>
+  Location: {{$ctrl.hero.location}} <br>
+  <button ng-click="$ctrl.changeLocation()">Change Location</button>
+</div>
+```
+
+
+> To access any data in the parent scope requires passing the data at two places – the directive scope and the directive tag.
+
+
+
+
+https://plnkr.co/edit/uTj6iIXkdVzhNeHMEpeq?p=info
+
+
 
 https://docs.angularjs.org/api/ng/service/$compile#-scope-  
 

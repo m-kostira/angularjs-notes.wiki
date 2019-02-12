@@ -55,11 +55,9 @@ heroDetail.html
 
 > To access any data in the parent scope requires passing the data at two places – the directive scope and the directive tag.
 
+A plunker exploration of isolate scope and passing props from parent to child scope.  
 
-
-
-https://plnkr.co/edit/uTj6iIXkdVzhNeHMEpeq?p=info
-
+https://plnkr.co/edit/NAQRy3BTKv91zk2DaInW?p=preview
 
 
 https://docs.angularjs.org/api/ng/service/$compile#-scope-  

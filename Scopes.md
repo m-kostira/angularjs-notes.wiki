@@ -57,7 +57,7 @@ heroDetail.html
 
 A plunker exploration of isolate scope and passing props from parent to child scope.  
 
-https://plnkr.co/edit/NAQRy3BTKv91zk2DaInW?p=preview
+https://plnkr.co/edit/w0nVkNRABvsWLnMbt17U?p=preview
 
 
 https://docs.angularjs.org/api/ng/service/$compile#-scope-  

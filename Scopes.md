@@ -58,8 +58,26 @@ bindings: {
 ```
 Here, the `description` property in the child scope will be the current value of the expression `"The movie title is {{$ctrl.movie.title}}"`, where `movie` is an object in the parent scope. 
 
-* `&` is a bit tricky. From the docs, it
+* `&` is a bit tricky, and it seems there's no compelling reason to ever use it. It allows you to evaluate an expression  in the parent scope, substituting parameters with variables from the child scope. An example[plunk](https://plnkr.co/edit/7wrbciuCAVumF6YUgeef?p=preview):
+```
+<child-component 
+  foo = "myVar + $ctrl.parentVar + myOtherVar"
+</child-component>
+``` 
+``` 
+angular.module('heroApp').component('childComponent', {
+  template: "<div>{{$ctrl.parentFoo({myVar:5, myOtherVar:'xyz'})}}</div>",
+  bindings: {
+    parentFoo: '&foo'
+  }
+});
+``` 
+Given `parentVar=10`, the component will render as:
+```
+<div>15xyz</div>
+```
 > provides a way to execute an expression in the context of the parent scope. If no attr name is specified then the attribute name is assumed to be the same as the local name. Given `<my-component my-attr="count = count + value">` and the isolate scope definition `scope: { localFn:'&myAttr' }`, the isolate scope property `localFn` will point to a function wrapper for the `count = count + value` expression. Often it's desirable to pass data from the isolated scope via an expression to the parent scope. This can be done by passing a map of local variable names and values into the expression wrapper fn. For example, if the expression is `increment(amount)` then we can specify the amount value by calling the localFn as `localFn({amount: 22})`.  
+
 `&` is often used to pass to the child scope a reference to a function in the parent scope. Then, the from the child scope the function is used as a callback to pass data back to the parent. In practice, however, the same effect can be achieved by using '<' to pass the function, which is more straightforward and avoids the awkward curly braces syntax to pass parameters (`{amount: 22}`). Consider:
 
 Using `&`:

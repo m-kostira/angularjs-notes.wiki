@@ -1,3 +1,5 @@
+AngularJS version: 1.7.7 
+
 The scope is a JavaScript object with properties and methods, which are available to both the view and the controller. You can
 * define scope properties and methods in the controller
 * assign values to scope properties in the view (as html tag attributes of directives, or via text inputs with ng-model)
@@ -30,9 +32,13 @@ angular.module('heroApp').component('childComponent', {
     childMovie: '=movie', 
   }
 });
+
+function ChildController() {
+   console.log(childMovie); // outputs value of movie in parent scope
+}
 ```
 
-In the above example, the `childMovie` property in the child scope will be bound to the `parentMovie` property in the parent scope.   
+In the above example, the `childMovie` property in the child scope will be bound to the `parentMovie` property in the parent scope. Note that the property is available immediately to the ChildController function.
 
 Note: There is a shorthand syntax if the property name in the child scope matches the tag attribute:
 ```

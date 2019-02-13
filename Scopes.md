@@ -76,11 +76,9 @@ Given `parentVar=10`, the expression `parentFoo({myVar:5, myOtherVar:'xyz'})` wi
 ```
 <div>15xyz</div>
 ```
-> provides a way to execute an expression in the context of the parent scope. If no attr name is specified then the attribute name is assumed to be the same as the local name. Given `<my-component my-attr="count = count + value">` and the isolate scope definition `scope: { localFn:'&myAttr' }`, the isolate scope property `localFn` will point to a function wrapper for the `count = count + value` expression. Often it's desirable to pass data from the isolated scope via an expression to the parent scope. This can be done by passing a map of local variable names and values into the expression wrapper fn. For example, if the expression is `increment(amount)` then we can specify the amount value by calling the localFn as `localFn({amount: 22})`.  
+`&` is often used to pass to the child scope a callback function in the parent scope. In practice, however, the same effect can be achieved by using '<' to pass the function, which is more straightforward and avoids the awkward curly braces syntax to pass parameters (`{myVar:5, myOtherVar:'xyz'}`). Consider:
 
-`&` is often used to pass to the child scope a reference to a function in the parent scope. Then, the from the child scope the function is used as a callback to pass data back to the parent. In practice, however, the same effect can be achieved by using '<' to pass the function, which is more straightforward and avoids the awkward curly braces syntax to pass parameters (`{amount: 22}`). Consider:
-
-Using `&`:
+Callback using `&`:
 
 ```
 <child-component parent-foo="$ctrl.foo(bar)"/>
@@ -88,21 +86,19 @@ Using `&`:
 ```
 angular.module('heroApp').component('childComponent', {
   template: '<button ng-click="$ctrl.parentFoo({bar:'xyz'})">Call foo in parent</button>',
-  controller: ChildController,
   bindings: {
     parentFoo: '&'
   }
 });
 ```
 
-The equivalent,using `<`:  
+Callback using `<`:  
 ```
 <child-component parent-foo="$ctrl.foo"/>
 ```
 ```
 angular.module('heroApp').component('childComponent', {
   template: '<button ng-click="$ctrl.parentFoo('xyz')">Call foo in parent</button>',
-  controller: ChildController,
   bindings: {
     parentFoo: '<'
   }

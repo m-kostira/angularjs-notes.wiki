@@ -58,7 +58,7 @@ bindings: {
 ```
 Here, the `description` property in the child scope will be the current value of the expression `"The movie title is {{$ctrl.movie.title}}"`, where `movie` is an object in the parent scope. 
 
-* `&` is a bit tricky, and it seems there's no compelling reason to ever use it. It allows you to evaluate an expression  in the parent scope, substituting parameters with variables from the child scope. An example ([plunk](https://plnkr.co/edit/7wrbciuCAVumF6YUgeef?p=preview)):
+* `&` is a bit tricky, and in fact there seems to be no compelling reason to ever use it. It allows you to evaluate an expression in the parent scope, substituting parameters with variables from the child scope. An example ([plunk](https://plnkr.co/edit/7wrbciuCAVumF6YUgeef?p=preview)):
 ```
 <child-component 
   foo = "myVar + $ctrl.parentVar + myOtherVar"
@@ -76,7 +76,7 @@ Given `parentVar=10`, the expression `parentFoo({myVar:5, myOtherVar:'xyz'})` wi
 ```
 <div>15xyz</div>
 ```
-`&` is often used to pass to the child scope a callback function in the parent scope. In practice, however, the same effect can be achieved by using '<' to pass the function, which is more straightforward and avoids the awkward curly braces syntax to pass parameters (`{myVar:5, myOtherVar:'xyz'}`). Consider:
+When would you ever want to use this convoluted functionality? `&` is often used by people to pass to the child scope a callback function in the parent scope. In reality, however, the same effect can be achieved by using '<' to pass the function, which is more straightforward and avoids the awkward curly braces syntax to pass parameters (`{myVar:5, myOtherVar:'xyz'}`). Consider:
 
 Callback using `&`:
 

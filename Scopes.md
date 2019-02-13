@@ -58,7 +58,7 @@ bindings: {
 ```
 Here, the `description` property in the child scope will be the current value of the expression `"The movie title is {{$ctrl.movie.title}}"`, where `movie` is an object in the parent scope. 
 
-* `&` is a bit tricky, and it seems there's no compelling reason to ever use it. It allows you to evaluate an expression  in the parent scope, substituting parameters with variables from the child scope. An example[plunk](https://plnkr.co/edit/7wrbciuCAVumF6YUgeef?p=preview):
+* `&` is a bit tricky, and it seems there's no compelling reason to ever use it. It allows you to evaluate an expression  in the parent scope, substituting parameters with variables from the child scope. An example ([plunk](https://plnkr.co/edit/7wrbciuCAVumF6YUgeef?p=preview)):
 ```
 <child-component 
   foo = "myVar + $ctrl.parentVar + myOtherVar"
@@ -66,13 +66,13 @@ Here, the `description` property in the child scope will be the current value of
 ``` 
 ``` 
 angular.module('heroApp').component('childComponent', {
-  template: "<div>{{$ctrl.parentFoo({myVar:5, myOtherVar:'xyz'})}}</div>",
+  template: "<div>{{  $ctrl.parentFoo({myVar:5, myOtherVar:'xyz'})  }}</div>",
   bindings: {
     parentFoo: '&foo'
   }
 });
 ``` 
-Given `parentVar=10`, the component will render as:
+Given `parentVar=10`, the expression `parentFoo({myVar:5, myOtherVar:'xyz'})` will evaluate to `5 + 10 + 'xyz'` and the component will render as:
 ```
 <div>15xyz</div>
 ```

@@ -10,7 +10,7 @@ Custom directives do not create a new scope by default, but they may. Directives
 
 #### Isolate scope  
 
-Note: There are a number of ways to pass properties into an isolate scope and the mechanisms are unintuitive, with an inconsistent and bizarre syntax. Anugularjs magically updates properties in the background making the logic hard to reason about. We will try to clear things up below. To keep things simple, we use components as opposed to directives.
+Note: There are a number of ways to pass properties into an isolate scope and the mechanisms are unintuitive, with an inconsistent and bizarre syntax. Angular magically syncs properties in the background making the logic hard to reason about. We will try to clear things up below. To keep things simple, we use components as opposed to directives.
 
 There are a number of ways to pass data into a component that has isolate scope. One way is through services injected into the component. The other way is to receive properties from the parent scope. To do this, you need to specify the passed property in two places:
 * the component tag
@@ -90,9 +90,6 @@ angular.module('heroApp').component('childComponent', {
   }
 });
 ```
-
-
-
 
 #### Hands on example
 

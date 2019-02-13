@@ -10,8 +10,7 @@ Custom directives do not create a new scope by default, but they may. Directives
 
 #### Isolate scope  
 
->Note: The 
-There are a number of ways to pass properties into an isolate scope and the mechanisms are unintuitive, with an inconsistent and bizarre syntax. The anugularjs bindings magically updating properties in the background makes the logic hard to reason about. We will try to clear things up below.
+Note: There are a number of ways to pass properties into an isolate scope and the mechanisms are unintuitive, with an inconsistent and bizarre syntax. Anugularjs magically updates properties in the background making the logic hard to reason about. We will try to clear things up below. To keep things simple, we use components as opposed to directives.
 
 There are a number of ways to pass data into a component that has isolate scope. One way is through services injected into the component. The other way is to receive properties from the parent scope. To do this, you need to specify the passed property in two places:
 * the component tag
@@ -64,6 +63,18 @@ Here, the `description` property in the child scope will be the current value of
 `&` is often used to pass to the child scope a reference to a function in the parent scope. Then, the from the child scope the function is used as a callback to pass data back to the parent. In practice, however, the same effect can be achieved by using '<' to pass the function, which is more straightforward and avoids the awkward parameter passing syntax `{amount: 22}`.
 
 To see the different prefixes in action, open this [plunk](https://plnkr.co/edit/w0nVkNRABvsWLnMbt17U?p=preview).
+
+#### One-time binding(initialization) using `::`  
+[[Official docs]](https://docs.angularjs.org/guide/expression#one-time-binding)  
+Later versions of AngularJS introduce the option to have a one-time binding, where the child scope property is updated only once. This improves performance by eliminating the need to watch the parent property. The syntax is different from above; to declare a one-time binding, you add `::` in front of the expression in the **component tag**:
+
+```
+<child-component 
+  tagline = "::$ctrl.tagline">
+</child-component>
+```
+
+This will propagate the value of `tagline` to the child scope without establishing a one-way or two-way binding. **Note**: if `tagline` is initially `undefined` in the parent scope, angular will watch it until it changes and then make a one-time update of the corresponding property in the child scope. 
 
 The table below shows how the prefixes work depending on whether the property is an object, array, string, etc.
 ![How the various isolate scope bindings work](https://i.imgur.com/xkjLxeC.jpg)

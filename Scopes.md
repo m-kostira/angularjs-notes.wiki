@@ -104,6 +104,9 @@ angular.module('heroApp').component('childComponent', {
   }
 });
 ```
+***
+**Note that objects (and arrays) are passed by reference to the child scope, not copied.** What this means is that even if it's a one-way binding, you are working with the same object in both the parent and the child scope. 
+***
 
 #### Hands on example
 

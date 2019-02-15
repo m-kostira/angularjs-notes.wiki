@@ -1,5 +1,21 @@
 ### Modal
 
+Example confirmation dialog:
+```
+c8yModal({
+              title: 'Confirm delete?',
+              body: 'Do you really want to remove this managed object?'
+            })
+            .then(()=>{
+                console.log('confirmed);
+            }).catch(() => {
+                console.log('cancelled');
+            });
+```
+
+
+
+
 http://resources.cumulocity.com/documentation/jssdk/latest/#/api/c8y.ui.service:c8yModal
 http://angular-ui.github.io/bootstrap/#!#modal
 
